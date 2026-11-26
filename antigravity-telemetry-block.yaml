@@ -1,0 +1,8 @@
+# Antigravity 异常遥测流量精准拦截规则（Mihomo / Clash Meta）
+# 用途：仅拦截 Antigravity 相关进程访问 play.googleapis.com 的后台诊断/遥测流量
+# 注意：需配合 `find-process-mode: always` 使用，且应置于前置规则顶部优先匹配
+
+rules:
+  - AND,((DOMAIN,play.googleapis.com),(PROCESS-NAME,language_server.exe)),REJECT
+  - AND,((DOMAIN,play.googleapis.com),(PROCESS-NAME,language_server_windows_x64.exe)),REJECT
+  - AND,((DOMAIN,play.googleapis.com),(PROCESS-NAME,agy.exe)),REJECT
